@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "project": {
+    "name": "session-recovery",
+    "type": "generic",
+    "description": "Standalone wellmanifest LLM session recovery standard"
+  },
+  "versioning": {
+    "strategy": "semver",
+    "files": ["VERSION"],
+    "tag_format": "v{version}"
+  },
+  "git": {
+    "commit": {
+      "type": "conventional",
+      "scope": "session-recovery",
+      "require_ticket": true
+    },
+    "remote": {
+      "auto_push": false,
+      "branch_prefix": "ticket/"
+    },
+    "hooks": {}
+  },
+  "publishing": {
+    "enabled": false,
+    "registries": [],
+    "dry_run": false
+  },
+  "governance": {
+    "delivery": {
+      "require_goal_a": true,
+      "default_mode": "pull-request",
+      "allowed_modes": ["pull-request", "direct-main"],
+      "remote": "origin",
+      "base_branch": "main",
+      "require_clean_governance": true
+    }
+  }
+}
