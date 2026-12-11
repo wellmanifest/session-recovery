@@ -1,10 +1,20 @@
-# AGENTS.md — wellmanifest/session-recovery
+# AGENTS.md
 
-This repository is `HOME wellmanifest`, `SHAPE domain_pack`. It owns the normative standard for LLM host session resilience, crash isolation, automated storage salvage, and workspace state rehydration.
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
-## Core Rules
+- Repository: `wellmanifest/session-recovery`
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Host contract: [.governance/agent-hosts.json](.governance/agent-hosts.json)
 
-1. **Memory is an advisory cache**: Conversation history is never durable task storage. Truth belongs to Git commits, active ticket `intent.json`, execution leases, and cryptographic verification receipts.
-2. **Crash isolation**: One corrupted session must never prevent access to other sessions or cause host TUI/CLI panics.
-3. **Automated salvage**: Storage corruption triggers automatic quarantine and salvage.
-4. Conformance is verified via `python3 standard/conformance.py` and `tests/test_conformance.py`.
+<!-- end wellmanifest:source-links:v1 -->
+
+This repository follows the `wellmanifest/new-project` policy-as-code standard.
+Fail-closed. Do not write code until this contract is followed.
+
+1. Read `AGENTS.md` and `.governance/manifest.json`.
+2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
+3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
+4. Stay inside that ticket's `intent.json` `allowedPaths`.
+5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+6. Run `./project/governance-check.sh` before claiming done.
